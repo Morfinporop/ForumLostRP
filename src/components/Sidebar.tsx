@@ -87,12 +87,6 @@ export default function Sidebar({ navigation, setNavigation }: SidebarProps) {
             LostRP — официальный форум сервера Garry's Mod. Здесь вы можете подать жалобу на администрацию, 
             предложить идеи для сервера и обсудить игровые вопросы.
           </p>
-          <div className="mt-4 pt-4 border-t border-white/8">
-            <div className="flex items-center gap-3 text-sm">
-              <img src="https://api.iconify.design/ph:discord-logo-bold.svg?color=%235865F2" alt="" className="w-5 h-5" />
-              <span className="text-neutral-500">Discord сервера</span>
-            </div>
-          </div>
         </div>
 
         {/* Links */}

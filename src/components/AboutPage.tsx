@@ -4,7 +4,7 @@ interface AboutPageProps {
   setNavigation: (nav: NavigationState) => void;
 }
 
-const LOGO_URL = 'https://avatars.mds.yandex.net/i?id=d7a61ff81ae42fca28f44634ae3cee4d59d1fc05-9222386-images-thumbs&n=13';
+const LOGO_URL = 'https://www.alphr.com/wp-content/uploads/2022/07/z19-1200x1200.png';
 
 export default function AboutPage({ setNavigation }: AboutPageProps) {
   return (

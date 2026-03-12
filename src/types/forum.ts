@@ -1,17 +1,48 @@
 export type UserRole = 'guest' | 'user' | 'moderator' | 'admin' | 'owner';
 
+export type PostStatus = 'open' | 'closed' | 'hidden' | 'locked';
+
 export interface User {
   id: string;
+  steamId: string;
   username: string;
   avatar: string;
+  banner: string;
   role: UserRole;
   reputation: number;
   postsCount: number;
+  repliesCount: number;
   joinedAt: string;
   lastOnline: string;
-  banner?: string;
   bio?: string;
-  steamId?: string;
+  profileUrl?: string;
+}
+
+export interface ReplyMark {
+  id: string;
+  name: string;
+  color: string;
+  icon: string;
+}
+
+export interface Notification {
+  id: string;
+  type: 'reply' | 'like' | 'mention' | 'system';
+  title: string;
+  message: string;
+  link?: {
+    channelId: string;
+    postId: string;
+  };
+  read: boolean;
+  createdAt: string;
+}
+
+export interface UserActivity {
+  date: string;
+  posts: number;
+  replies: number;
+  likes: number;
 }
 
 export interface Category {
@@ -49,6 +80,8 @@ export interface Post {
   replies: Reply[];
   isPinned: boolean;
   isClosed: boolean;
+  isHidden: boolean;
+  isLocked: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -63,6 +96,7 @@ export interface Reply {
   authorRole: UserRole;
   media: MediaFile[];
   likedBy: string[];
+  mark?: ReplyMark;
   createdAt: string;
 }
 
@@ -78,6 +112,10 @@ export interface ForumStats {
   totalReplies: number;
   totalMembers: number;
   onlineMembers: number;
+}
+
+export interface ForumSettings {
+  replyMarks: ReplyMark[];
 }
 
 export interface NavigationState {
